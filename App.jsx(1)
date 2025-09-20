@@ -1,0 +1,377 @@
+import { useState } from 'react'
+import { Button } from '@/components/ui/button.jsx'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
+import { 
+  Rocket, Brain, Zap, Clock, BookOpen, Star, Users, Target, 
+  Code, Database, Network, Settings, Award, TrendingUp, 
+  ChevronRight, Play, FlaskConical, GitBranch, Workflow,
+  Calendar, Timer, Trophy, CheckCircle, ArrowRight
+} from 'lucide-react'
+import ProductionCoursePlanner from './components/ProductionCoursePlanner.jsx'
+import BootcampCoursePlanner from './components/BootcampCoursePlanner.jsx'
+import './App.css'
+
+function App() {
+  const [currentView, setCurrentView] = useState('home')
+
+  const courses = [
+    {
+      id: 'production-ai',
+      title: 'Generative and Agentic AI in Production',
+      subtitle: 'Build Production-Ready AI Systems',
+      description: 'Master enterprise-grade AI development with real-world projects. Learn to deploy scalable AI systems using AWS, Vercel, and multi-cloud architectures.',
+      duration: '4 weeks',
+      lessons: 122,
+      intensity: 'Professional',
+      rating: 4.8,
+      students: '2,500+',
+      level: 'Intermediate to Advanced',
+      color: 'from-green-600 to-emerald-700',
+      accentColor: 'text-green-400',
+      borderColor: 'border-green-500/30',
+      bgColor: 'bg-green-900/20',
+      icon: <Rocket className="h-8 w-8" />,
+      features: [
+        'Production deployment on AWS & Vercel',
+        'Multi-cloud architecture (AWS, Azure, GCP)',
+        'Enterprise-grade AI systems',
+        'Real-world capstone projects',
+        'CI/CD and DevOps for AI',
+        'Scalable infrastructure design'
+      ],
+      projects: [
+        { name: 'Healthcare AI App', tech: 'Next.js, AWS, OpenAI' },
+        { name: 'Digital Twin System', tech: 'Terraform, Multi-cloud' },
+        { name: 'Cybersecurity Analyst', tech: 'Azure, SageMaker' },
+        { name: 'Financial AI Planner', tech: 'Aurora, LangFuse' }
+      ],
+      technologies: ['AWS', 'Vercel', 'Next.js', 'Terraform', 'Docker', 'Kubernetes'],
+      targetAudience: 'Professional developers, AI engineers, DevOps specialists',
+      outcomes: [
+        'Deploy production AI systems',
+        'Master cloud infrastructure',
+        'Build scalable architectures',
+        'Implement enterprise security'
+      ]
+    },
+    {
+      id: 'llm-bootcamp',
+      title: 'LLM Agentic AI Engineer Bootcamp',
+      subtitle: '14-Day Intensive Hands-On Journey',
+      description: 'Intensive bootcamp covering the complete spectrum of LLM engineering. From basic chatbots to advanced multi-agent systems in just 14 days.',
+      duration: '14 days',
+      lessons: 284,
+      intensity: 'Intensive',
+      rating: 4.7,
+      students: '4,400+',
+      level: 'Beginner to Expert',
+      color: 'from-purple-600 to-violet-700',
+      accentColor: 'text-purple-400',
+      borderColor: 'border-purple-500/30',
+      bgColor: 'bg-purple-900/20',
+      icon: <Brain className="h-8 w-8" />,
+      features: [
+        'Daily hands-on projects',
+        'Complete LLM engineering stack',
+        'Multi-agent system development',
+        'Open-source and closed-source models',
+        'RAG and fine-tuning techniques',
+        'Production deployment strategies'
+      ],
+      projects: [
+        { name: 'Character AI Chatbot', tech: 'OpenAI API, Gradio' },
+        { name: 'Vision AI Calorie Tracker', tech: 'Vision GPT, PIL' },
+        { name: 'Multi-Agent Data Science Team', tech: 'CrewAI, AutoGen' },
+        { name: 'Advanced MCP Agent System', tech: 'OpenAI Agents SDK' }
+      ],
+      technologies: ['OpenAI API', 'Hugging Face', 'LangChain', 'AutoGen', 'CrewAI', 'LangGraph'],
+      targetAudience: 'Aspiring LLM engineers, AI enthusiasts, career changers',
+      outcomes: [
+        'Build 14 complete AI projects',
+        'Master LLM engineering',
+        'Develop multi-agent systems',
+        'Create production-ready agents'
+      ]
+    }
+  ]
+
+  const handleCourseSelect = (courseId) => {
+    setCurrentView(courseId)
+  }
+
+  const handleBackToHome = () => {
+    setCurrentView('home')
+  }
+
+  const getIntensityIcon = (intensity) => {
+    switch (intensity) {
+      case 'Professional': return <Settings className="h-4 w-4" />
+      case 'Intensive': return <Zap className="h-4 w-4" />
+      default: return <BookOpen className="h-4 w-4" />
+    }
+  }
+
+  const getIntensityColor = (intensity) => {
+    switch (intensity) {
+      case 'Professional': return 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+      case 'Intensive': return 'bg-orange-500/20 text-orange-300 border-orange-500/30'
+      default: return 'bg-gray-500/20 text-gray-300 border-gray-500/30'
+    }
+  }
+
+  // Render course planners
+  if (currentView === 'production-ai') {
+    return <ProductionCoursePlanner onBack={handleBackToHome} />
+  }
+
+  if (currentView === 'llm-bootcamp') {
+    return <BootcampCoursePlanner onBack={handleBackToHome} />
+  }
+
+  // Render home page
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+      {/* Header */}
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="p-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full">
+              <Trophy className="h-10 w-10 text-white" />
+            </div>
+            <div>
+              <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-green-400 bg-clip-text text-transparent">
+                AI Mastery Hub
+              </h1>
+              <p className="text-xl text-gray-300 mt-2">
+                Choose Your AI Learning Journey
+              </p>
+            </div>
+          </div>
+          <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+            Professional course planners designed to guide you through comprehensive AI education. 
+            From production deployment to intensive bootcamp training - find your perfect learning path.
+          </p>
+        </div>
+
+        {/* Course Comparison */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          {courses.map((course) => (
+            <Card 
+              key={course.id}
+              className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] cursor-pointer border-2 ${course.borderColor} ${course.bgColor} backdrop-blur-sm`}
+              onClick={() => setCurrentView(course.id)}
+            >
+              <div className={`absolute inset-0 bg-gradient-to-br ${course.color} opacity-5`} />
+              
+              <CardHeader className="relative">
+                <div className="flex items-start justify-between mb-4">
+                  <div className={`p-3 rounded-full ${course.bgColor} border ${course.borderColor}`}>
+                    <div className={course.accentColor}>
+                      {course.icon}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Star className="h-4 w-4 text-yellow-400 fill-current" />
+                    <span className="text-sm font-medium text-white">{course.rating}</span>
+                  </div>
+                </div>
+                
+                <CardTitle className="text-2xl text-white mb-2">
+                  {course.title}
+                </CardTitle>
+                <CardDescription className="text-lg text-gray-300 mb-4">
+                  {course.subtitle}
+                </CardDescription>
+                <p className="text-gray-400 leading-relaxed">
+                  {course.description}
+                </p>
+              </CardHeader>
+
+              <CardContent className="relative space-y-6">
+                {/* Course Stats */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-3 bg-gray-800/50 rounded-lg border border-gray-700/50">
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <Calendar className="h-4 w-4 text-blue-400" />
+                      <span className="text-sm text-gray-400">Duration</span>
+                    </div>
+                    <div className="font-semibold text-white">{course.duration}</div>
+                  </div>
+                  <div className="text-center p-3 bg-gray-800/50 rounded-lg border border-gray-700/50">
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <BookOpen className="h-4 w-4 text-green-400" />
+                      <span className="text-sm text-gray-400">Lessons</span>
+                    </div>
+                    <div className="font-semibold text-white">{course.lessons}</div>
+                  </div>
+                </div>
+
+                {/* Badges */}
+                <div className="flex flex-wrap gap-2">
+                  <Badge className={`${getIntensityColor(course.intensity)} border`}>
+                    {getIntensityIcon(course.intensity)}
+                    <span className="ml-1">{course.intensity}</span>
+                  </Badge>
+                  <Badge variant="outline" className="text-gray-300 border-gray-600">
+                    <Users className="h-3 w-3 mr-1" />
+                    {course.students}
+                  </Badge>
+                  <Badge variant="outline" className="text-gray-300 border-gray-600">
+                    {course.level}
+                  </Badge>
+                </div>
+
+                {/* Key Features */}
+                <div>
+                  <h4 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <Target className="h-4 w-4 text-blue-400" />
+                    Key Features
+                  </h4>
+                  <div className="grid grid-cols-1 gap-2">
+                    {course.features.slice(0, 4).map((feature, index) => (
+                      <div key={index} className="flex items-center gap-2 text-sm text-gray-300">
+                        <CheckCircle className="h-3 w-3 text-green-400 flex-shrink-0" />
+                        {feature}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Sample Projects */}
+                <div>
+                  <h4 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <Code className="h-4 w-4 text-purple-400" />
+                    Sample Projects
+                  </h4>
+                  <div className="space-y-2">
+                    {course.projects.slice(0, 2).map((project, index) => (
+                      <div key={index} className="p-2 bg-gray-800/30 rounded border border-gray-700/50">
+                        <div className="font-medium text-sm text-white">{project.name}</div>
+                        <div className="text-xs text-gray-400">{project.tech}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Technologies */}
+                <div>
+                  <h4 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <Database className="h-4 w-4 text-orange-400" />
+                    Technologies
+                  </h4>
+                  <div className="flex flex-wrap gap-1">
+                    {course.technologies.slice(0, 4).map((tech, index) => (
+                      <Badge key={index} variant="outline" className="text-xs text-gray-400 border-gray-600">
+                        {tech}
+                      </Badge>
+                    ))}
+                    {course.technologies.length > 4 && (
+                      <Badge variant="outline" className="text-xs text-gray-400 border-gray-600">
+                        +{course.technologies.length - 4} more
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+
+                {/* Action Button */}
+                <Button 
+                  className={`w-full bg-gradient-to-r ${course.color} hover:opacity-90 text-white font-semibold py-3 transition-all duration-300 group`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handleCourseSelect(course.id)
+                  }}
+                >
+                  <Play className="h-4 w-4 mr-2" />
+                  Start {course.title.split(' ')[0]} Course
+                  <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Comparison Table */}
+        <Card className="bg-gray-800/50 backdrop-blur-sm border-gray-700 shadow-2xl">
+          <CardHeader>
+            <CardTitle className="text-2xl text-white text-center flex items-center justify-center gap-2">
+              <TrendingUp className="h-6 w-6 text-blue-400" />
+              Course Comparison
+            </CardTitle>
+            <CardDescription className="text-center text-gray-300">
+              Compare key features to choose the right learning path for your goals
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-gray-700">
+                    <th className="text-left py-3 px-4 text-gray-300 font-medium">Feature</th>
+                    <th className="text-center py-3 px-4 text-green-300 font-medium">Production AI</th>
+                    <th className="text-center py-3 px-4 text-purple-300 font-medium">LLM Bootcamp</th>
+                  </tr>
+                </thead>
+                <tbody className="text-sm">
+                  <tr className="border-b border-gray-700/50">
+                    <td className="py-3 px-4 text-gray-300">Duration</td>
+                    <td className="py-3 px-4 text-center text-white">4 weeks</td>
+                    <td className="py-3 px-4 text-center text-white">14 days</td>
+                  </tr>
+                  <tr className="border-b border-gray-700/50">
+                    <td className="py-3 px-4 text-gray-300">Total Lessons</td>
+                    <td className="py-3 px-4 text-center text-white">122</td>
+                    <td className="py-3 px-4 text-center text-white">284</td>
+                  </tr>
+                  <tr className="border-b border-gray-700/50">
+                    <td className="py-3 px-4 text-gray-300">Learning Style</td>
+                    <td className="py-3 px-4 text-center text-white">Project-based</td>
+                    <td className="py-3 px-4 text-center text-white">Daily intensive</td>
+                  </tr>
+                  <tr className="border-b border-gray-700/50">
+                    <td className="py-3 px-4 text-gray-300">Focus Area</td>
+                    <td className="py-3 px-4 text-center text-white">Production deployment</td>
+                    <td className="py-3 px-4 text-center text-white">LLM engineering</td>
+                  </tr>
+                  <tr className="border-b border-gray-700/50">
+                    <td className="py-3 px-4 text-gray-300">Difficulty Level</td>
+                    <td className="py-3 px-4 text-center text-white">Intermediate+</td>
+                    <td className="py-3 px-4 text-center text-white">Beginner to Expert</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 text-gray-300">Best For</td>
+                    <td className="py-3 px-4 text-center text-white">Enterprise developers</td>
+                    <td className="py-3 px-4 text-center text-white">Career changers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Footer */}
+        <div className="text-center mt-12 py-8 border-t border-gray-700">
+          <p className="text-gray-400 mb-4">
+            Professional course planners designed for serious AI learners
+          </p>
+          <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
+            <div className="flex items-center gap-1">
+              <Award className="h-4 w-4" />
+              Expert-designed curriculum
+            </div>
+            <div className="flex items-center gap-1">
+              <TrendingUp className="h-4 w-4" />
+              Progress tracking
+            </div>
+            <div className="flex items-center gap-1">
+              <Trophy className="h-4 w-4" />
+              Achievement system
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default App

@@ -1,0 +1,74 @@
+{
+  "name": "ai-agent-course-planner-suite",
+  "version": "1.0.0",
+  "description": "Professional AI Course Planner Suite with interactive dashboards, progress tracking, and achievement systems",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:hub\" \"npm run dev:production\" \"npm run dev:bootcamp\"",
+    "dev:hub": "cd unified-course-hub && npm start",
+    "dev:production": "cd production-course-planner && PORT=3001 npm start",
+    "dev:bootcamp": "cd llm-bootcamp-planner && PORT=3002 npm start",
+    "build:all": "npm run build:hub && npm run build:production && npm run build:bootcamp",
+    "build:hub": "cd unified-course-hub && npm run build",
+    "build:production": "cd production-course-planner && npm run build",
+    "build:bootcamp": "cd llm-bootcamp-planner && npm run build",
+    "install:all": "npm run install:hub && npm run install:production && npm run install:bootcamp",
+    "install:hub": "cd unified-course-hub && npm install",
+    "install:production": "cd production-course-planner && npm install",
+    "install:bootcamp": "cd llm-bootcamp-planner && npm install",
+    "serve:all": "concurrently \"npm run serve:hub\" \"npm run serve:production\" \"npm run serve:bootcamp\"",
+    "serve:hub": "cd unified-course-hub && serve -s build -l 5000",
+    "serve:production": "cd production-course-planner && serve -s build -l 5001",
+    "serve:bootcamp": "cd llm-bootcamp-planner && serve -s build -l 5002",
+    "setup": "npm run install:all",
+    "clean": "rm -rf */node_modules */build */dist",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lalitnayyar/aiagentcourse.git"
+  },
+  "keywords": [
+    "ai",
+    "course-planner",
+    "react",
+    "education",
+    "llm",
+    "bootcamp",
+    "learning-management",
+    "progress-tracking",
+    "interactive-dashboard",
+    "achievement-system",
+    "typescript",
+    "tailwindcss"
+  ],
+  "author": {
+    "name": "Lalit Nayyar",
+    "email": "lalitnayyar010101@gmail.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/lalitnayyar/aiagentcourse/issues"
+  },
+  "homepage": "https://github.com/lalitnayyar/aiagentcourse#readme",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
